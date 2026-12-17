@@ -18,6 +18,21 @@
   status = 200
 
 [[redirects]]
+  from = "/budget-template"
+  to = "/budget-template.html"
+  status = 200
+
+[[redirects]]
+  from = "/invest-for-beginners"
+  to = "/invest-for-beginners.html"
+  status = 200
+
+[[redirects]]
+  from = "/debt-payoff"
+  to = "/debt-payoff.html"
+  status = 200
+
+[[redirects]]
   from = "/hits"
   to = "/hits.html"
   status = 200

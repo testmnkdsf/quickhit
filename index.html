@@ -4,8 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="QuickHit - Bite-sized money tips that actually work. Get daily financial advice from Reddit, Hacker News, and real people.">
+    <meta name="keywords" content="money tips, personal finance, credit score, emergency fund, side hustle">
     <title>QuickHit - Money Tips That Work</title>
     <link rel="stylesheet" href="/styles.css">
+    <!-- Open Graph for sharing -->
+    <meta property="og:title" content="QuickHit - Money Tips That Work">
+    <meta property="og:description" content="Get daily financial advice from real people who've been there.">
+    <meta property="og:type" content="website">
 </head>
 <body>
     <header>
@@ -14,22 +19,72 @@
     </header>
     
     <main>
-        <section class="search-section">
+        <section class="hero-section">
             <h2>Find specific money help</h2>
             <form id="searchForm">
-                <input type="text" id="searchInput" placeholder="e.g., credit score, emergency fund, side hustle..." required>
+                <input type="text" id="searchInput" placeholder="e.g., credit score, emergency fund, side hustle..." autocomplete="off">
                 <button type="submit">Search</button>
             </form>
+            <div id="searchSuggestions" class="suggestions"></div>
         </section>
 
         <section class="daily-section">
             <h2>Today's Top Hits</h2>
             <div id="dailyHits" class="hits-grid"></div>
         </section>
+        
+        <section class="popular-section">
+            <h2>Most Popular Guides</h2>
+            <div class="hits-grid">
+                <article class="hit-card">
+                    <a href="/credit-score-recovery">
+                        <h3>How I Fixed My 580 Credit Score in 6 Months</h3>
+                        <p class="meta"><span class="source-badge">Reddit</span> • Dec 18</p>
+                        <p>3-step process that boosted scores 120+ points with free methods.</p>
+                    </a>
+                </article>
+                <article class="hit-card">
+                    <a href="/emergency-fund">
+                        <h3>The $5000 Emergency Fund Router</h3>
+                        <p class="meta"><span class="source-badge">Hacker News</span> • Dec 17</p>
+                        <p>3-bucket system to protect against any financial crisis.</p>
+                    </a>
+                </article>
+                <article class="hit-card">
+                    <a href="/side-hustle-2026">
+                        <h3>High ROI Side Hustles for 2026</h3>
+                        <p class="meta"><span class="source-badge">Indie Hackers</span> • Dec 18</p>
+                        <p>Skills that pay $500+/month with 5 hours/week.</p>
+                    </a>
+                </article>
+                <article class="hit-card">
+                    <a href="/budget-template">
+                        <h3>Budget Template That Actually Works</h3>
+                        <p class="meta"><span class="source-badge">Money</span> • Dec 18</p>
+                        <p>5-category system used by people who saved $10k+ in one year.</p>
+                    </a>
+                </article>
+                <article class="hit-card">
+                    <a href="/invest-for-beginners">
+                        <h3>Investing for Beginners</h3>
+                        <p class="meta"><span class="source-badge">Investing</span> • Dec 18</p>
+                        <p>Simple 3-fund portfolio that beats 90% of investors.</p>
+                    </a>
+                </article>
+                <article class="hit-card">
+                    <a href="/debt-payoff">
+                        <h3>Debt Payoff Strategy</h3>
+                        <p class="meta"><span class="source-badge">Reddit</span> • Dec 18</p>
+                        <p>Hybrid snowball/avalanche method that saved people $5k+ in interest.</p>
+                    </a>
+                </article>
+            </div>
+        </section>
     </main>
 
     <footer>
         <p>QuickHit curates real financial advice from the webs. <a href="/about">About</a></p>
+        <p>Get more money tips: <a href="/hits">Daily Hits</a></p>
     </footer>
 
     <script src="/app.js"></script>
