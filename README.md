@@ -1,61 +1,79 @@
 # QuickHit - Money Tips That Work
 
-## What It Is
-A content aggregator site that curates real financial advice from Reddit, Hacker News, Twitter and organizes it for SEO/search traffic.
+## ✅ DEPLOYMENT READY
 
-**Current Status**: MVP live with 6 SEO-optimized guides + daily hits page.
+**Status**: 9 SEO-optimized guides ready for free deployment
+
+## 🚀 QUICK DEPLOY (No Budget Required)
+
+### Option 1: GitHub Pages (TOTALLY FREE)
+1. Go to github.com → Sign in (free)
+2. Click "New repository" → Name: `quickhit`
+3. Click "Add a README"
+4. On the main page, click "Add file" → "Upload files"
+5. Drag the ZIP file you downloaded
+6. Click "Commit changes"
+7. Go to "Settings" → "Pages" → Source: "main branch"
+8. URL will be: `https://yourusername.github.io/quickhit/`
+
+### Option 2: Netlify Drag & Drop (FREE)
+1. Go to app.netlify.com → Sign up (free)
+2. Click "Deploy new site" → "Deploy manually"
+3. Drag the ZIP file
+4. Done! URL will be: `https://random-name.netlify.app`
+
+### Option 3: Vercel (FREE)
+1. Go to vercel.com → Sign up (free)
+2. Import GitHub repo or drag ZIP file
+3. Done!
+
+---
+
+## What We Built
+
+**9 SEO-Optimized Money Guides:**
+- `/` - Home with search
+- `/credit-score-recovery` - Fix credit score
+- `/emergency-fund` - 3-bucket system
+- `/side-hustle-2026` - High ROI side hustles
+- `/budget-template` - 5-category budget
+- `/invest-for-beginners` - 3-fund portfolio
+- `/debt-payoff` - Snowball + avalanche hybrid
+- `/make-money-online` - Make $100+/week
+- `/financial-independence` - Retire early plan
+- `/best-financial-apps` - Apps with affiliate links
 
 ## Traffic Strategy
-1. **SEO-optimized guides** for high-intent queries (credit score, emergency fund, side hustles)
-2. **Daily hits page** - fresh content that gets returned visitors
-3. **Search functionality** - keeps users on site, increases pages/session
 
-## Tech Stack
-- Pure HTML/CSS/JS (no framework)
-- Deployed on Netlify (free tier)
-- API via Netlify Functions
-- Future: Add Airtable/Notion backend for content
+1. **SEO Pages** target high-intent searches
+2. **Newsletter** captures emails for follow-up
+3. **Social sharing** on Twitter, Reddit, Facebook groups
+4. **YouTube Shorts** scripts included in `/shorts/`
 
-## How to Deploy
-1. Connect this repo to Netlify
-2. Build settings:
-   - Publish directory: `.`
-   - Build command: `echo 'Static build complete'`
+## Monetization Ready
 
-## Current Pages (6 guides)
-- `/` - Home with search and daily hits
-- `/credit-score-recovery` - Fix credit score fast (Reddit-sourced)
-- `/emergency-fund` - 3-bucket emergency fund system
-- `/side-hustle-2026` - High ROI side hustles for 2026
-- `/budget-template` - 5-category budget that actually works
-- `/invest-for-beginners` - 3-fund portfolio for beginners
-- `/debt-payoff` - Hybrid snowball/avalanche method
-- `/hits` - Daily hits page with curation
-- `/search?q=` - Search results
-- `/about` - Who/why we exist
+- Affiliate links in app, banking, credit monitoring pages
+- TinyLetter integration for newsletter ($0)
+- Amazon/ClickBank product links possible
 
-## Content Roadmap
-- Week 1: 10 core guides (credit, emergency fund, side hustles, budgeting)
-- Week 2: Daily hits curation automation
-- Week 3: Email newsletter integration
-- Week 4: Affiliate links for relevant products (credit monitoring, banking)
+## Next Steps (After Deployment)
 
-## Monetization
-- Affiliate links (credit monitoring, banking)
-- Sponsored hits (relevant to audience)
-- Premium newsletter tier
+1. Set up TinyLetter (free) and replace newsletter action URL
+2. Share on r/personalfinance (daily new posts)
+3. Post Shorts to TikTok/Instagram Reels
+4. Reply to every comment with "full guide: yoursite.com/guide-name"
+5. Build internal linking network
 
-## Key SEO Targets
-- "how to fix credit score fast" - Medium competition, high intent
-- "emergency fund strategy" - Medium competition
-- "side hustle ideas 2026" - Low competition, seasonal spike
-- "budget template 2026" - Medium competition
-- "investing for beginners" - High competition, high volume
-- "debt payoff strategy" - High competition, high intent
+## Files Included
 
-## Quick Deployment Checklist
-- [ ] Create Netlify account
-- [ ] Connect GitHub repo
-- [ ] Set build settings
-- [ ] Add custom domain (CNAME file included)
-- [ ] Add Netlify auth token to GitHub Actions secrets
+```
+├── index.html              # Home page
+├── *.html                  # 9 guide pages
+├── styles.css              # Mobile-friendly CSS
+├── app.js                  # Search and interactivity
+├── netlify.toml            # Deployment config
+├── functions/              # API functions
+├── shorts/                 # YouTube/TikTok scripts
+├── scripts/                # Content scheduler
+└── README.md               # This file
+```
