@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Today's top money tips and financial advice. Real advice from Reddit, Hacker News, and actual people.">
+    <title>Today's Hits | QuickHit</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header>
+        <h1>QuickHit</h1>
+        <p class="tagline">Money tips that actually work</p>
+    </header>
+    
+    <main>
+        <nav aria-label="breadcrumb">
+            <a href="/">Home</a> → Today's Hits
+        </nav>
+        
+        <section class="hits-grid" id="hitsGrid">
+            <p>Loading today's hits...</p>
+        </section>
+    </main>
+    
+    <footer>
+        <p><a href="/">← Back to QuickHit</a></p>
+    </footer>
+    
+    <script>
+        async function loadHits() {
+            try {
+                const res = await fetch('/.netlify/functions/hits');
+                const hits = await res.json();
+                
+                const grid = document.getElementById('hitsGrid');
+                if (!hits.length) {
+                    grid.innerHTML = '<p>No hits today. Check back tomorrow!</p>';
+                    return;
+                }
+                
+                grid.innerHTML = hits.map(hit => `
+                    <article class="hit-card">
+                        <a href="/${hit.slug}">
+                            <h3>${hit.title}</h3>
+                            <div class="meta">
+                                <span class="source-badge">${hit.source}</span>
+                                <span style="margin-left: 8px; color: #888;">• ${hit.date}</span>
+                            </div>
+                            <p>${hit.excerpt}</p>
+                        </a>
+                    </article>
+                `).join('');
+            } catch (e) {
+                document.getElementById('hitsGrid').innerHTML = '<p>Unable to load hits.</p>';
+            }
+        }
+        loadHits();
+    </script>
+</body>
+</html>

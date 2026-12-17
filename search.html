@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results | QuickHit</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header>
+        <h1>QuickHit</h1>
+        <p class="tagline">Money tips that actually work</p>
+    </header>
+    
+    <main>
+        <nav aria-label="breadcrumb">
+            <a href="/">Home</a> → Search Results
+        </nav>
+        
+        <section class="search-section">
+            <form id="searchForm">
+                <input type="text" id="searchInput" placeholder="e.g., credit score, emergency fund, side hustle..." value="">
+                <button type="submit">Search</button>
+            </form>
+        </section>
+        
+        <section id="resultsSection">
+            <h2>Search Results</h2>
+            <div id="results"></div>
+        </section>
+    </main>
+    
+    <footer>
+        <p><a href="/">← Back to QuickHit</a></p>
+    </footer>
+    
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const query = params.get('q') || '';
+        
+        if (query) {
+            document.getElementById('searchInput').value = query;
+            searchAndDisplay(query);
+        }
+        
+        async function searchAndDisplay(query) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<p>Searching...</p>';
+            
+            // Simple client-side search through available hits
+            const hits = [
+                { id: 'credit-score-recovery', title: 'How I Fixed My 580 Credit Score in 6 Months', excerpt: '3-step process that boosted scores 120+ points.', url: '/hits/credit-score-recovery', keywords: ['credit', 'score', 'fix', 'recovery'] },
+                { id: 'emergency-fund', title: 'Emergency Fund Strategy', excerpt: '3-bucket approach to protect against any financial crisis.', url: '/hits/emergency-fund', keywords: ['emergency', 'fund', 'financial', 'safety'] },
+                { id: 'side-hustle-2026', title: 'Side Hustle Ideas 2026', excerpt: 'High ROI side hustles that pay $500+/month with 5 hours/week.', url: '/hits/side-hustle-2026', keywords: ['side', 'hustle', 'income', 'money'] }
+            ];
+            
+            const q = query.toLowerCase();
+            const filtered = hits.filter(h => 
+                h.title.toLowerCase().includes(q) ||
+                h.excerpt.toLowerCase().includes(q) ||
+                h.keywords.some(k => k.includes(q))
+            );
+            
+            if (filtered.length === 0) {
+                resultsDiv.innerHTML = '<p>No results found. Try: credit score, emergency fund, side hustle</p>';
+                return;
+            }
+            
+            resultsDiv.innerHTML = filtered.map(hit => `
+                <article class="hit-card">
+                    <a href="${hit.url}">
+                        <h3>${hit.title}</h3>
+                        <p>${hit.excerpt}</p>
+                    </a>
+                </article>
+            `).join('');
+        }
+        
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const newQuery = document.getElementById('searchInput').value.trim();
+            if (newQuery) {
+                window.location.href = '/search?q=' + encodeURIComponent(newQuery);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+[build]
+  publish = "."
+  command = "echo 'Static build complete'"
+
+[[redirects]]
+  from = "/credit-score-recovery"
+  to = "/credit-score-recovery.html"
+  status = 200
+
+[[redirects]]
+  from = "/emergency-fund"
+  to = "/emergency-fund.html"
+  status = 200
+
+[[redirects]]
+  from = "/side-hustle-2026"
+  to = "/side-hustle-2026.html"
+  status = 200
+
+[[redirects]]
+  from = "/hits"
+  to = "/hits.html"
+  status = 200
+
+[[redirects]]
+  from = "/search"
+  to = "/search.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[functions]
+  directory = "functions"
