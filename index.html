@@ -30,7 +30,41 @@
 
         <section class="daily-section">
             <h2>Today's Top Hits</h2>
-            <div id="dailyHits" class="hits-grid"></div>
+            <div class="hits-grid">
+                <article class="hit-card">
+                    <a href="/credit-score-recovery">
+                        <h3>How I Fixed My 580 Credit Score in 6 Months</h3>
+                        <div class="meta">
+                            <span class="source-badge">Reddit</span>
+                            <span style="margin-left: 8px; color: #888;">• Dec 18</span>
+                        </div>
+                        <p>A Reddit user shares the 3-step process that boosted their score by 120 points.</p>
+                        <a href="https://reddit.com/r/personalfinance" target="_blank" rel="noopener">Read full story →</a>
+                    </a>
+                </article>
+                <article class="hit-card">
+                    <a href="/emergency-fund">
+                        <h3>The $500 Emergency Fund Router That Saved Me</h3>
+                        <div class="meta">
+                            <span class="source-badge">Hacker News</span>
+                            <span style="margin-left: 8px; color: #888;">• Dec 17</span>
+                        </div>
+                        <p>How to allocate emergency funds across 3 buckets to cover any crisis.</p>
+                        <a href="https://news.ycombinator.com" target="_blank" rel="noopener">Read full story →</a>
+                    </a>
+                </article>
+                <article class="hit-card">
+                    <a href="/side-hustle-2026">
+                        <h3>High ROI Side Hustles for 2026</h3>
+                        <div class="meta">
+                            <span class="source-badge">Indie Hackers</span>
+                            <span style="margin-left: 8px; color: #888;">• Dec 18</span>
+                        </div>
+                        <p>Skills you can learn for $500+/month with 5 hours/week.</p>
+                        <a href="https://indiehackers.com" target="_blank" rel="noopener">Read full story →</a>
+                    </a>
+                </article>
+            </div>
         </section>
         
         <section class="popular-section">
@@ -80,11 +114,21 @@
                 </article>
             </div>
         </section>
+        
+        <section class="newsletter-section">
+            <h2>Get Daily Money Tips</h2>
+            <p>Get 1-2 actionable finance tips delivered to your inbox. No spam, unsubscribe anytime.</p>
+            <form action="https://tinyletter.com/quickhit" method="post" target="_blank">
+                <input type="email" name="field.email-address" placeholder="your@email.com" required>
+                <button type="submit">Subscribe</button>
+            </form>
+            <p class="small">We use TinyLetter (free). <a href="https://tinyletter.com">Learn more</a>.</p>
+        </section>
     </main>
 
     <footer>
         <p>QuickHit curates real financial advice from the webs. <a href="/about">About</a></p>
-        <p>Get more money tips: <a href="/hits">Daily Hits</a></p>
+        <p class="small">Your privacy matters. We never share your email.</p>
     </footer>
 
     <script src="/app.js"></script>

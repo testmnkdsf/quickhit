@@ -33,6 +33,21 @@
   status = 200
 
 [[redirects]]
+  from = "/make-money-online"
+  to = "/make-money-online.html"
+  status = 200
+
+[[redirects]]
+  from = "/financial-independence"
+  to = "/financial-independence.html"
+  status = 200
+
+[[redirects]]
+  from = "/best-financial-apps"
+  to = "/best-financial-apps.html"
+  status = 200
+
+[[redirects]]
   from = "/hits"
   to = "/hits.html"
   status = 200

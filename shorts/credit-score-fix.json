@@ -1,0 +1,37 @@
+{
+  "title": "Fix Your Credit Score FAST (3 Steps)",
+  "hashtags": ["#CreditScore", "#PersonalFinance", "#MoneyTips"],
+  "description": "QuickHit tip: 3 steps to boost your credit 100+ points. Full guide: quickhit.com/credit-score-recovery",
+  "scenes": [
+    {
+      "duration": 3,
+      "text": "SCORE: 580 😭",
+      "visual": "red credit score showing 580"
+    },
+    {
+      "duration": 3,
+      "text": "NOW: 720! 💪",
+      "visual": "green credit score showing 720"
+    },
+    {
+      "duration": 5,
+      "text": "STEP 1: Dispute errors\nAnnualCreditReport.com\nFree + 30 days",
+      "visual": "screen recording of dispute form"
+    },
+    {
+      "duration": 5,
+      "text": "STEP 2: Hardship program\nCall CC company\nLower interest, pay down faster",
+      "visual": "phone call animation"
+    },
+    {
+      "duration": 5,
+      "text": "STEP 3: Authorized user\nFriend adds you to their old card\nInstant +30 points",
+      "visual": "person being added to credit card"
+    },
+    {
+      "duration": 3,
+      "text": "Full guide → quickhit.com/credit-score-recovery",
+      "visual": "website screenshot"
+    }
+  ]
+}

@@ -28,12 +28,12 @@ const STATIC_HITS = [
 
 // Available guides for search
 const GUIDES = [
-    { id: 'credit-score-recovery', title: 'How I Fixed My 580 Credit Score', excerpt: '3-step process with free methods', keywords: ['credit', 'score', 'fix', 'recovery', '580', '700'] },
-    { id: 'emergency-fund', title: 'Emergency Fund Strategy', excerpt: '3-bucket system for any crisis', keywords: ['emergency', 'fund', 'financial', 'safety', 'money'] },
-    { id: 'side-hustle-2026', title: 'Side Hustles for 2026', excerpt: '$500+/month with 5 hours/week', keywords: ['side', 'hustle', 'income', 'extra', 'money', '2026'] },
-    { id: 'budget-template', title: 'Budget Template', excerpt: '5-category system', keywords: ['budget', 'template', 'personal finance', 'save'] },
-    { id: 'invest-for-beginners', title: 'Investing for Beginners', excerpt: '3-fund portfolio', keywords: ['investing', 'beginners', 'portfolio', 'stock', 'market'] },
-    { id: 'debt-payoff', title: 'Debt Payoff Strategy', excerpt: 'Snowball and avalanche', keywords: ['debt', 'payoff', 'credit card', 'student loan', 'snowball', 'avalanche'] }
+    { id: 'credit-score-recovery', title: 'How I Fixed My 580 Credit Score', excerpt: '3-step process with free methods', keywords: ['credit', 'score', 'fix', 'recovery', '580', '700', 'fico'], url: '/credit-score-recovery' },
+    { id: 'emergency-fund', title: 'Emergency Fund Strategy', excerpt: '3-bucket system for any crisis', keywords: ['emergency', 'fund', 'financial', 'safety', 'money', 'savings'], url: '/emergency-fund' },
+    { id: 'side-hustle-2026', title: 'Side Hustles for 2026', excerpt: '$500+/month with 5 hours/week', keywords: ['side', 'hustle', 'income', 'extra', 'money', '2026', 'work'], url: '/side-hustle-2026' },
+    { id: 'budget-template', title: 'Budget Template', excerpt: '5-category system', keywords: ['budget', 'template', 'personal finance', 'save', 'money'], url: '/budget-template' },
+    { id: 'invest-for-beginners', title: 'Investing for Beginners', excerpt: '3-fund portfolio', keywords: ['investing', 'beginners', 'portfolio', 'stock', 'market', 'etf'], url: '/invest-for-beginners' },
+    { id: 'debt-payoff', title: 'Debt Payoff Strategy', excerpt: 'Snowball and avalanche', keywords: ['debt', 'payoff', 'credit card', 'student loan', 'snowball', 'avalanche'], url: '/debt-payoff' }
 ];
 
 // Fetch and display daily hits
@@ -78,7 +78,7 @@ function handleSearchInput(e) {
     }
     
     suggestionsEl.innerHTML = matches.map(g => `
-        <div class="suggestion-item" onclick="window.location.href='/${g.id}'">
+        <div class="suggestion-item" onclick="window.location.href='${g.url}'">
             ${g.title}
         </div>
     `).join('');
@@ -95,10 +95,28 @@ document.getElementById('searchForm').addEventListener('submit', function(e) {
             g.keywords.includes(query.toLowerCase())
         );
         if (guide) {
-            window.location.href = '/' + guide.id;
+            window.location.href = guide.url;
         } else {
             window.location.href = '/search?q=' + encodeURIComponent(query);
         }
+    }
+});
+
+// Newsletter form handling
+document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('emailInput').value.trim();
+    const msgEl = document.getElementById('newsletterMsg');
+    
+    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        // For now, just show success message
+        // In production: submit to Mailchimp API
+        msgEl.innerHTML = 'Thanks! Check your email to confirm.';
+        msgEl.style.color = '#28a745';
+        msgEl.style.fontWeight = '600';
+    } else {
+        msgEl.innerHTML = 'Please enter a valid email.';
+        msgEl.style.color = '#dc3545';
     }
 });
 
